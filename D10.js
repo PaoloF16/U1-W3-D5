@@ -420,14 +420,20 @@ const addClass = () => {
 /* ESERCIZIO 27
   Crea una funzione chiamata "halfTree" che riceve un numero come parametro e costruisce un mezzo albero di "*" (asterischi) dell'altezza fornita.
 
-  Esempio:
-  halfTree(3)
-
-  *
-  **
-  ***
-
 */
+
+function halfTree(n) {
+  for (let i = 1; i <= n; i++) {
+    let linea = "";
+
+    for (let j = 1; j <= i; j++) {
+      linea += "*";
+    }
+
+    console.log(linea);
+  }
+}
+halfTree(5)
 /* ESERCIZIO 28
   Crea una funzione chiamata "tree" che riceve un numero come parametro e costruisce un albero di "*" (asterischi) dell'altezza fornita.
 
@@ -439,6 +445,24 @@ const addClass = () => {
   *****
 
 */
+function tree(n) {
+  for (let i = 1; i <= n; i++) {
+    let espacios = "";
+    let estrellas = "";
+
+    for (let j = 1; j <= n - i; j++) {
+      espacios += " ";
+    }
+
+
+    for (let k = 1; k <= (2 * i - 1); k++) {
+      estrellas += "*";
+    }
+
+    console.log(espacios + estrellas);
+  }
+}
+tree(5)
 
 /* ESERCIZIO 29
   Crea una funzione chiamata "isItPrime" che riceve un numero come parametro e ritorna true se il numero fornito è un numero primo.
@@ -446,3 +470,17 @@ const addClass = () => {
 
 /* Questo array viene usato per gli esercizi. Non modificarlo. */
 
+function isItPrime(num) {
+  if (num <= 1) {
+    return false;
+  }
+
+  for (let i = 2; i < num; i++) {
+    if (num % i === 0) {
+      return false;
+    }
+  }
+
+  return true;
+}
+isItPrime(5)
